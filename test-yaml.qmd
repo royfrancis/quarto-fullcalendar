@@ -1,0 +1,466 @@
+---
+title: Test YAML
+format:
+  html:
+    toc: true
+    code-overflow: wrap
+fullcalendar:
+  more:
+    initialDate: 2026-04-01
+    dayMaxEvents: 2
+    events:
+      - {title: All day, start: 2026-04-14}
+      - {title: Ten, start: 2026-04-14T10:00:00}
+      - {title: Eleven, start: 2026-04-14T11:00:00}
+      - {title: Twelve, start: 2026-04-14T12:00:00}
+  special:
+    initialDate: 2026-04-14
+    initialView: listWeek
+    height: auto
+    events:
+      - {id: "007", title: "Quotes \"double\" & 'single', 5 < 6 > 4", start: 2026-04-14}
+      - {title: "2026", start: 2026-04-15}
+      - {title: "Åäö 日本語 🎉", start: 2026-04-16}
+      - {title: Link, start: 2026-04-17, url: "https://quarto.org/"}
+  empty:
+    initialDate: 2026-04-01
+  locale:
+    initialDate: 2026-04-01
+    locale: sv
+  popup:
+    initialDate: 2026-04-14
+    initialView: timeGridWeek
+    timeZone: Europe/Stockholm
+    slotMinTime: 08:00:00
+    slotMaxTime: 18:00:00
+    height: auto
+    dayMaxEvents: 2
+    eventTimeFormat: {hour: 2-digit, minute: 2-digit, hour12: false}
+    popup: [location, count, tags, notes]
+    events:
+      - {title: One day, start: 2026-04-14}
+      - {title: Three days, start: 2026-04-14, end: 2026-04-17, location: Headquarters}
+      - {title: Third of the day, start: 2026-04-14, location: Behind the more link}
+      - {title: Time with zone, start: "2026-04-13T12:00:00Z", end: "2026-04-13T14:00:00Z", count: 0, tags: [a, b]}
+      - {title: Over midnight, start: 2026-04-15T17:00:00, end: 2026-04-16T09:00:00}
+      - {title: No end, start: 2026-04-17T10:00:00}
+      - {title: Long text, start: 2026-04-18T16:00:00, end: 2026-04-18T18:00:00, notes: "A long text that needs several lines in the popup, with averyveryveryveryveryveryverylongwordwithoutanyspaces in it"}
+      - {title: Link, start: 2026-04-16T12:00:00, url: "https://quarto.org/"}
+      - {title: Background, start: 2026-04-17T13:00:00, end: 2026-04-17T15:00:00, display: background}
+  semicolon:
+    initialDate: 2026-04-01
+    file: data/events-semicolon.txt
+    file-sep: ";"
+  working:
+    initialDate: 2026-04-01
+    events:
+      - {title: Works, start: 2026-04-14}
+  bad-popup:
+    popup:
+      fields: location
+  no-start:
+    events:
+      - title: No start
+  no-list:
+    events:
+      title: Not a list
+      start: 2026-04-14
+  bad-date:
+    initialDate: 14/04/2026
+  bad-source:
+    initialDate: 2026-04-01
+    eventSources:
+      - color: "#0f766e"
+        events:
+          - {title: Fine, start: 2026-04-14}
+          - {title: Wrong, start: 2026-14-04}
+  bad-view:
+    initialView: timegridweek
+    initialDate: 2026-04-01
+  bad-zone:
+    timeZone: Europe/Uppsala
+    initialDate: 2026-04-01
+  bad-feed:
+    initialDate: 2026-04-01
+    events: data/missing.json
+---
+
+Tests for calendars that are defined under `fullcalendar` in the YAML.
+
+## Calendars
+
+### No events
+
+```yaml
+fullcalendar:
+  empty:
+    initialDate: 2026-04-01
+```
+
+```markdown
+{{{< fullcalendar empty >}}}
+```
+
+**Expected:** April 2026 without events
+
+{{< fullcalendar empty >}}
+
+### More link
+
+```yaml
+fullcalendar:
+  more:
+    initialDate: 2026-04-01
+    dayMaxEvents: 2
+    events:
+      - {title: All day, start: 2026-04-14}
+      - {title: Ten, start: 2026-04-14T10:00:00}
+      - {title: Eleven, start: 2026-04-14T11:00:00}
+      - {title: Twelve, start: 2026-04-14T12:00:00}
+```
+
+```markdown
+{{{< fullcalendar more >}}}
+```
+
+**Expected:** two events on 14 April, and a link to 2 more that opens a popover
+
+{{< fullcalendar more >}}
+
+### Same calendar twice
+
+```markdown
+{{{< fullcalendar more >}}}
+```
+
+**Expected:** the same as above
+
+{{< fullcalendar more >}}
+
+### Special characters
+
+```yaml
+fullcalendar:
+  special:
+    initialDate: 2026-04-14
+    initialView: listWeek
+    height: auto
+    events:
+      - {id: "007", title: "Quotes \"double\" & 'single', 5 < 6 > 4", start: 2026-04-14}
+      - {title: "2026", start: 2026-04-15}
+      - {title: "Åäö 日本語 🎉", start: 2026-04-16}
+      - {title: Link, start: 2026-04-17, url: "https://quarto.org/"}
+```
+
+```markdown
+{{{< fullcalendar special >}}}
+```
+
+**Expected:** four events with the titles as written in the YAML. The last one opens quarto.org
+
+{{< fullcalendar special >}}
+
+### Locale
+
+```yaml
+fullcalendar:
+  locale:
+    initialDate: 2026-04-01
+    locale: sv
+```
+
+```markdown
+{{{< fullcalendar locale >}}}
+```
+
+**Expected:** month and weekdays in Swedish. The buttons stay in English
+
+{{< fullcalendar locale >}}
+
+### Separator
+
+```yaml
+fullcalendar:
+  semicolon:
+    initialDate: 2026-04-01
+    file: data/events-semicolon.txt
+    file-sep: ";"
+```
+
+```markdown
+{{{< fullcalendar semicolon >}}}
+```
+
+**Expected:** one event on 14 April, `Semicolons`
+
+{{< fullcalendar semicolon >}}
+
+### Two palettes of one theme
+
+```markdown
+{{{< fullcalendar more theme="forma" palette="green" >}}}
+{{{< fullcalendar more theme="forma" palette="red" >}}}
+```
+
+**Expected:** the first calendar is green and the second red
+
+{{< fullcalendar more theme="forma" palette="green" >}}
+
+{{< fullcalendar more theme="forma" palette="red" >}}
+
+### Popup
+
+```yaml
+fullcalendar:
+  popup:
+    initialDate: 2026-04-14
+    initialView: timeGridWeek
+    timeZone: Europe/Stockholm
+    slotMinTime: 08:00:00
+    slotMaxTime: 18:00:00
+    height: auto
+    dayMaxEvents: 2
+    eventTimeFormat: {hour: 2-digit, minute: 2-digit, hour12: false}
+    popup: [location, count, tags, notes]
+    events:
+      - {title: One day, start: 2026-04-14}
+      - {title: Three days, start: 2026-04-14, end: 2026-04-17, location: Headquarters}
+      - {title: Third of the day, start: 2026-04-14, location: Behind the more link}
+      - {title: Time with zone, start: "2026-04-13T12:00:00Z", end: "2026-04-13T14:00:00Z", count: 0, tags: [a, b]}
+      - {title: Over midnight, start: 2026-04-15T17:00:00, end: 2026-04-16T09:00:00}
+      - {title: No end, start: 2026-04-17T10:00:00}
+      - {title: Long text, start: 2026-04-18T16:00:00, end: 2026-04-18T18:00:00, notes: "A long text that needs several lines in the popup, with averyveryveryveryveryveryverylongwordwithoutanyspaces in it"}
+      - {title: Link, start: 2026-04-16T12:00:00, url: "https://quarto.org/"}
+      - {title: Background, start: 2026-04-17T13:00:00, end: 2026-04-17T15:00:00, display: background}
+```
+
+```markdown
+{{{< fullcalendar popup >}}}
+```
+
+**Expected:** a click on an event shows its title and time, and those of the fields location, count, tags and notes that it has. `Link` opens quarto.org, and `Background` has no popup
+
+{{< fullcalendar popup >}}
+
+### Popup in each theme
+
+```markdown
+{{{< fullcalendar popup theme="monarch" initialView="dayGridMonth" >}}}
+{{{< fullcalendar popup theme="breezy" initialView="dayGridMonth" colorScheme="dark" >}}}
+{{{< fullcalendar popup theme="forma" initialView="dayGridMonth" colorScheme="dark" >}}}
+{{{< fullcalendar popup theme="pulse" initialView="dayGridMonth" colorScheme="dark" >}}}
+```
+
+**Expected:** the popup has the look of the calendar. The last three calendars are dark on all pages
+
+{{< fullcalendar popup theme="monarch" initialView="dayGridMonth" >}}
+
+{{< fullcalendar popup theme="breezy" initialView="dayGridMonth" colorScheme="dark" >}}
+
+{{< fullcalendar popup theme="forma" initialView="dayGridMonth" colorScheme="dark" >}}
+
+{{< fullcalendar popup theme="pulse" initialView="dayGridMonth" colorScheme="dark" >}}
+
+## Hidden at first
+
+**Expected:** both calendars have the full width when they are shown
+
+::: {.panel-tabset}
+
+### Empty tab
+
+The calendar is in the next tab.
+
+### Calendar
+
+{{< fullcalendar more >}}
+
+:::
+
+::: {.callout-note collapse="true"}
+
+## Collapsed callout
+
+{{< fullcalendar more >}}
+
+:::
+
+## Errors
+
+Each error is followed by this calendar, which should always be shown:
+
+```yaml
+fullcalendar:
+  working:
+    initialDate: 2026-04-01
+    events:
+      - {title: Works, start: 2026-04-14}
+```
+
+### Unknown calendar
+
+```markdown
+{{{< fullcalendar unknown >}}}
+```
+
+**Expected:** error `no calendar named 'unknown' under 'fullcalendar' in the document metadata`
+
+{{< fullcalendar unknown >}}
+
+{{< fullcalendar working >}}
+
+### Popup is not a list
+
+```yaml
+fullcalendar:
+  bad-popup:
+    popup:
+      fields: location
+```
+
+```markdown
+{{{< fullcalendar bad-popup >}}}
+```
+
+**Expected:** error `'popup' must be true, false, the name of an event field or a list of names`
+
+{{< fullcalendar bad-popup >}}
+
+{{< fullcalendar working >}}
+
+### Event without start
+
+```yaml
+fullcalendar:
+  no-start:
+    events:
+      - title: No start
+```
+
+```markdown
+{{{< fullcalendar no-start >}}}
+```
+
+**Expected:** error `event 1 from metadata is missing 'start'`
+
+{{< fullcalendar no-start >}}
+
+{{< fullcalendar working >}}
+
+### Events are not a list
+
+```yaml
+fullcalendar:
+  no-list:
+    events:
+      title: Not a list
+      start: 2026-04-14
+```
+
+```markdown
+{{{< fullcalendar no-list >}}}
+```
+
+**Expected:** error `events from metadata must be a list`
+
+{{< fullcalendar no-list >}}
+
+{{< fullcalendar working >}}
+
+### Invalid first date
+
+```yaml
+fullcalendar:
+  bad-date:
+    initialDate: 14/04/2026
+```
+
+```markdown
+{{{< fullcalendar bad-date >}}}
+```
+
+**Expected:** error `invalid 'initialDate': '14/04/2026', use YYYY-MM-DD`
+
+{{< fullcalendar bad-date >}}
+
+{{< fullcalendar working >}}
+
+### Invalid date in a group of events
+
+```yaml
+fullcalendar:
+  bad-source:
+    initialDate: 2026-04-01
+    eventSources:
+      - color: "#0f766e"
+        events:
+          - {title: Fine, start: 2026-04-14}
+          - {title: Wrong, start: 2026-14-04}
+```
+
+```markdown
+{{{< fullcalendar bad-source >}}}
+```
+
+**Expected:** error `event 2 from event source 1 has an invalid 'start': '2026-14-04', use YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS`
+
+{{< fullcalendar bad-source >}}
+
+{{< fullcalendar working >}}
+
+### Unknown view
+
+```yaml
+fullcalendar:
+  bad-view:
+    initialView: timegridweek
+    initialDate: 2026-04-01
+```
+
+```markdown
+{{{< fullcalendar bad-view >}}}
+```
+
+**Expected:** error `viewType "timegridweek" is not available`, followed by a tip
+
+{{< fullcalendar bad-view >}}
+
+{{< fullcalendar working >}}
+
+### Unknown time zone
+
+```yaml
+fullcalendar:
+  bad-zone:
+    timeZone: Europe/Uppsala
+    initialDate: 2026-04-01
+```
+
+```markdown
+{{{< fullcalendar bad-zone >}}}
+```
+
+**Expected:** error about the time zone. The text depends on the browser
+
+{{< fullcalendar bad-zone >}}
+
+{{< fullcalendar working >}}
+
+### Feed that can't be loaded
+
+```yaml
+fullcalendar:
+  bad-feed:
+    initialDate: 2026-04-01
+    events: data/missing.json
+```
+
+```markdown
+{{{< fullcalendar bad-feed >}}}
+```
+
+**Expected:** error `can't load events`, with the address and the reason, above an empty calendar
+
+{{< fullcalendar bad-feed >}}
+
+{{< fullcalendar working >}}

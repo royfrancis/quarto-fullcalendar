@@ -1,0 +1,224 @@
+---
+title: Test Inline
+format:
+  html:
+    toc: true
+    code-overflow: wrap
+---
+
+Tests for calendars that are defined with inline options. This page has no `fullcalendar` key in the YAML.
+
+## Calendars
+
+### No options
+
+```markdown
+{{{< fullcalendar >}}}
+```
+
+**Expected:** the current month without events
+
+{{< fullcalendar >}}
+
+### Booleans and numbers
+
+```markdown
+{{{< fullcalendar file="data/events.csv" initialDate="2026-04-14" height="400" weekends="false" weekNumbers="true" >}}}
+```
+
+**Expected:** 400 pixels high, with week numbers and without Saturday and Sunday
+
+{{< fullcalendar file="data/events.csv" initialDate="2026-04-14" height="400" weekends="false" weekNumbers="true" >}}
+
+### No toolbar
+
+```markdown
+{{{< fullcalendar file="data/events.csv" initialDate="2026-04-14" headerToolbar="false" >}}}
+```
+
+**Expected:** three events, and no title or buttons
+
+{{< fullcalendar file="data/events.csv" initialDate="2026-04-14" headerToolbar="false" >}}
+
+### JSON
+
+```markdown
+{{{< fullcalendar initialDate="2026-04-14" events='[{"title": "From JSON", "start": "2026-04-14"}]' >}}}
+```
+
+**Expected:** one event on 14 April, `From JSON`
+
+{{< fullcalendar initialDate="2026-04-14" events='[{"title": "From JSON", "start": "2026-04-14"}]' >}}
+
+### Popup
+
+```markdown
+{{{< fullcalendar file="data/events.csv" initialDate="2026-04-14" popup="location" >}}}
+{{{< fullcalendar file="data/events.csv" initialDate="2026-04-14" popup='["location", "id"]' >}}}
+```
+
+**Expected:** a click on an event shows its location, and in the second calendar also its ID
+
+{{< fullcalendar file="data/events.csv" initialDate="2026-04-14" popup="location" >}}
+
+{{< fullcalendar file="data/events.csv" initialDate="2026-04-14" popup='["location", "id"]' >}}
+
+### Separator
+
+```markdown
+{{{< fullcalendar file="data/events-semicolon.txt" file-sep=";" initialDate="2026-04-14" >}}}
+```
+
+**Expected:** one event on 14 April, `Semicolons`
+
+{{< fullcalendar file="data/events-semicolon.txt" file-sep=";" initialDate="2026-04-14" >}}
+
+### CSS variable
+
+```markdown
+{{{< fullcalendar initialDate="2026-04-14" eventColor="var(--bs-danger)" eventDisplay="block" events='[{"title": "Danger", "start": "2026-04-14"}]' >}}}
+```
+
+**Expected:** an event in the color that the page uses for danger, usually red
+
+{{< fullcalendar initialDate="2026-04-14" eventColor="var(--bs-danger)" eventDisplay="block" events='[{"title": "Danger", "start": "2026-04-14"}]' >}}
+
+## Errors
+
+Each error is followed by this calendar, which should always be shown:
+
+```markdown
+{{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}}
+```
+
+### Unknown theme
+
+```markdown
+{{{< fullcalendar theme="unknown" >}}}
+```
+
+**Expected:** error `unknown theme 'unknown'`, with a list of the themes
+
+{{< fullcalendar theme="unknown" >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}
+
+### Unknown palette
+
+```markdown
+{{{< fullcalendar theme="monarch" palette="unknown" >}}}
+```
+
+**Expected:** error `unknown palette 'unknown' for theme 'monarch'`, with a list of the palettes
+
+{{< fullcalendar theme="monarch" palette="unknown" >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}
+
+### Invalid first date
+
+```markdown
+{{{< fullcalendar initialDate="April 2026" >}}}
+```
+
+**Expected:** error `invalid 'initialDate': 'April 2026', use YYYY-MM-DD`
+
+{{< fullcalendar initialDate="April 2026" >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}
+
+### Invalid JSON
+
+```markdown
+{{{< fullcalendar events='[{"title": "No end", "start": "2026-04-14"]' >}}}
+```
+
+**Expected:** error `'events' has invalid JSON`, followed by the text
+
+{{< fullcalendar events='[{"title": "No end", "start": "2026-04-14"]' >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}
+
+### Unknown view
+
+```markdown
+{{{< fullcalendar initialView="month" >}}}
+```
+
+**Expected:** error `viewType "month" is not available`, followed by a tip
+
+{{< fullcalendar initialView="month" >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}
+
+### Feed that can't be loaded
+
+```markdown
+{{{< fullcalendar initialDate="2026-04-14" height="350" events="data/missing.json" >}}}
+```
+
+**Expected:** error `can't load events`, with the address and the reason, above an empty calendar
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events="data/missing.json" >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}
+
+### File does not exist
+
+```markdown
+{{{< fullcalendar file="data/unknown.csv" >}}}
+```
+
+**Expected:** error `cannot open file 'data/unknown.csv'`
+
+{{< fullcalendar file="data/unknown.csv" >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}
+
+### File without events
+
+```markdown
+{{{< fullcalendar file="data/bad-empty.csv" >}}}
+```
+
+**Expected:** error `file 'data/bad-empty.csv' has no events`
+
+{{< fullcalendar file="data/bad-empty.csv" >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}
+
+### File without start column
+
+```markdown
+{{{< fullcalendar file="data/bad-missing-start.csv" >}}}
+```
+
+**Expected:** error `file 'data/bad-missing-start.csv' is missing required columns: start`
+
+{{< fullcalendar file="data/bad-missing-start.csv" >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}
+
+### File without title column
+
+```markdown
+{{{< fullcalendar file="data/bad-missing-title.csv" >}}}
+```
+
+**Expected:** error `file 'data/bad-missing-title.csv' is missing required columns: title`
+
+{{< fullcalendar file="data/bad-missing-title.csv" >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}
+
+### File with several bad rows
+
+```markdown
+{{{< fullcalendar file="data/bad-rows.csv" >}}}
+```
+
+**Expected:** a list of three errors, for events 1, 2 and 3
+
+{{< fullcalendar file="data/bad-rows.csv" >}}
+
+{{< fullcalendar initialDate="2026-04-14" height="350" events='[{"title": "Works", "start": "2026-04-14"}]' >}}

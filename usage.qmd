@@ -1,0 +1,690 @@
+---
+title: Usage
+format:
+  html:
+    toc: true
+fullcalendar:
+  minimal:
+    initialDate: 2026-04-01
+    events:
+      - title: Meeting
+        start: 2026-04-14T10:00:00
+        end: 2026-04-14T11:30:00
+
+  week:
+    initialView: timeGridWeek
+    initialDate: 2026-04-14
+    height: 500px
+    scrollTime: 08:00:00
+    events: &week-events
+      - title: Standup
+        start: 2026-04-14T09:00:00
+        end: 2026-04-14T09:30:00
+      - title: Design review
+        start: 2026-04-15T10:00:00
+        end: 2026-04-15T12:00:00
+      - title: Lunch
+        start: 2026-04-16T12:00:00
+        end: 2026-04-16T13:00:00
+
+  toolbar:
+    initialDate: 2026-04-14
+    initialView: listMonth
+    height: auto
+    headerToolbar:
+      start: title
+      end: listMonth,multiMonthYear prev,next
+    buttons:
+      listMonth:
+        text: Agenda
+      multiMonthYear:
+        text: Whole year
+    events: *week-events
+
+  all-day:
+    initialDate: 2026-04-01
+    events:
+      - title: Release day
+        start: 2026-04-08
+      - title: Conference
+        start: 2026-04-14
+        end: 2026-04-17
+      - title: Workshop
+        start: 2026-04-22T09:00:00
+        end: 2026-04-23T16:00:00
+
+  colors:
+    initialDate: 2026-04-01
+    eventDisplay: block
+    events:
+      - title: Default color
+        start: 2026-04-07T10:00:00
+      - title: Dark
+        start: 2026-04-08T10:00:00
+        color: "#1d4ed8"
+        contrastColor: "#ffffff"
+      - title: Pastel
+        start: 2026-04-09T10:00:00
+        color: "#fcf3cf"
+        contrastColor: "#1f2937"
+
+  sources:
+    initialDate: 2026-04-01
+    eventDisplay: block
+    eventSources:
+      - color: "#0f766e"
+        contrastColor: "#ffffff"
+        events:
+          - title: Morning run
+            start: 2026-04-07T06:00:00
+          - title: Dinner
+            start: 2026-04-10T19:00:00
+      - color: "#b45309"
+        contrastColor: "#ffffff"
+        events:
+          - title: Standup
+            start: 2026-04-08T09:00:00
+          - title: Design review
+            start: 2026-04-09T14:00:00
+
+  recurring:
+    initialView: timeGridWeek
+    initialDate: 2026-04-14
+    height: auto
+    slotMinTime: 08:00:00
+    slotMaxTime: 18:00:00
+    allDaySlot: false
+    events:
+      - title: Lecture
+        daysOfWeek: [1, 3]
+        startTime: 10:00:00
+        endTime: 12:00:00
+        startRecur: 2026-04-01
+        endRecur: 2026-06-01
+      - title: Lab
+        daysOfWeek: [4]
+        startTime: 13:00:00
+        endTime: 16:00:00
+
+  working-hours:
+    initialView: timeGridWeek
+    initialDate: 2026-04-14
+    height: auto
+    weekends: false
+    slotMinTime: 08:00:00
+    slotMaxTime: 18:00:00
+    businessHours:
+      daysOfWeek: [1, 2, 3, 4, 5]
+      startTime: 09:00:00
+      endTime: 17:00:00
+    events:
+      - title: Meeting
+        start: 2026-04-14T10:00:00
+        end: 2026-04-14T11:00:00
+      - title: Room closed
+        start: 2026-04-16T09:00:00
+        end: 2026-04-16T12:00:00
+        display: background
+
+  clock:
+    initialView: timeGridDay
+    initialDate: 2026-04-14
+    height: 350px
+    scrollTime: 08:30:00
+    firstDay: 1
+    eventTimeFormat: &clock
+      hour: 2-digit
+      minute: 2-digit
+      hour12: false
+    slotHeaderFormat: *clock
+    events: *week-events
+
+  time-zone:
+    initialView: timeGridDay
+    initialDate: 2026-04-14
+    height: 350px
+    scrollTime: 08:30:00
+    timeZone: Europe/Stockholm
+    events:
+      - title: Nine in Stockholm
+        start: 2026-04-14T09:00:00
+      - title: Nine in London
+        start: 2026-04-14T09:00:00+01:00
+
+  tsv:
+    initialDate: 2026-04-01
+    file: data/events.tsv
+
+  csv:
+    initialView: listWeek
+    initialDate: 2026-04-14
+    height: auto
+    file: data/events.csv
+
+  schedule:
+    file: data/schedule.csv
+    initialDate: 2026-11-16
+    initialView: timeGridWeek
+    timeZone: Europe/Stockholm
+    headerToolbar: false
+    weekends: false
+    allDaySlot: false
+    slotMinTime: 09:00:00
+    slotMaxTime: 21:00:00
+    height: 1000px
+    expandRows: true
+    eventTimeFormat: *clock
+    slotHeaderFormat: *clock
+  popup:
+    initialDate: 2026-04-14
+    initialView: timeGridWeek
+    height: 500px
+    scrollTime: 08:00:00
+    popup: [location, speakers]
+    events:
+      - title: Seminar
+        start: 2026-04-14T10:00:00
+        end: 2026-04-14T11:30:00
+        location: Room North
+        speakers: [Alice, Bob]
+      - title: Conference
+        start: 2026-04-15
+        end: 2026-04-18
+        location: Headquarters
+---
+
+A calendar is defined under `fullcalendar` in the document YAML, and is placed with the shortcode. The options have the same names as in FullCalendar, so the [FullCalendar documentation](https://fullcalendar.io/docs) applies.
+
+## Minimal
+
+```yaml
+fullcalendar:
+  minimal:
+    initialDate: 2026-04-01
+    events:
+      - title: Meeting
+        start: 2026-04-14T10:00:00
+        end: 2026-04-14T11:30:00
+```
+
+```markdown
+{{{< fullcalendar minimal >}}}
+```
+
+{{< fullcalendar minimal >}}
+
+The calendar opens at **today's date** unless `initialDate` is set. Without it, the calendar may look empty because the events are in another month.
+
+## Views
+
+Set the first view with `initialView`.
+
+| View | Names |
+|---|---|
+| Month, week or day as a grid of days | `dayGridMonth`, `dayGridWeek`, `dayGridDay` |
+| Week or day with hours | `timeGridWeek`, `timeGridDay` |
+| List | `listYear`, `listMonth`, `listWeek`, `listDay` |
+| Year | `multiMonthYear`, `dayGridYear` |
+
+```yaml
+fullcalendar:
+  week:
+    initialView: timeGridWeek
+    initialDate: 2026-04-14
+    height: 500px
+    scrollTime: 08:00:00
+    events:
+      - title: Standup
+        start: 2026-04-14T09:00:00
+        end: 2026-04-14T09:30:00
+      - title: Design review
+        start: 2026-04-15T10:00:00
+        end: 2026-04-15T12:00:00
+      - title: Lunch
+        start: 2026-04-16T12:00:00
+        end: 2026-04-16T13:00:00
+```
+
+{{< fullcalendar week >}}
+
+## Toolbar
+
+`headerToolbar` and `footerToolbar` have three parts: `start`, `center` and `end`. Buttons separated by a comma are placed together, and a space adds a gap. Use `headerToolbar: false` to remove the toolbar. The text of the buttons is set in `buttons`.
+
+```yaml
+fullcalendar:
+  toolbar:
+    initialView: listMonth
+    height: auto
+    headerToolbar:
+      start: title
+      end: listMonth,multiMonthYear prev,next
+    buttons:
+      listMonth:
+        text: Agenda
+      multiMonthYear:
+        text: Whole year
+```
+
+{{< fullcalendar toolbar >}}
+
+## All-day and multi-day events
+
+An event without a time is an all-day event. The `end` is **not included**, so an event on 14, 15 and 16 April ends on 17 April.
+
+```yaml
+events:
+  - title: Release day
+    start: 2026-04-08
+  - title: Conference
+    start: 2026-04-14
+    end: 2026-04-17
+  - title: Workshop
+    start: 2026-04-22T09:00:00
+    end: 2026-04-23T16:00:00
+```
+
+{{< fullcalendar all-day >}}
+
+## Colors
+
+Set `color` and `contrastColor` (the text) on an event, or `eventColor` and `eventContrastColor` for all events. The text color isn't adjusted to the event color, so set both.
+
+Quarto changes `--` in YAML to a dash, which breaks CSS variables. Put them inside backticks:
+
+```yaml
+eventColor: "`var(--bs-danger)`"
+```
+
+This isn't needed in the shortcode.
+
+```yaml
+eventDisplay: block
+events:
+  - title: Default color
+    start: 2026-04-07T10:00:00
+  - title: Dark
+    start: 2026-04-08T10:00:00
+    color: "#1d4ed8"
+    contrastColor: "#ffffff"
+  - title: Pastel
+    start: 2026-04-09T10:00:00
+    color: "#fcf3cf"
+    contrastColor: "#1f2937"
+```
+
+{{< fullcalendar colors >}}
+
+To color events in groups, use `eventSources`:
+
+```yaml
+eventSources:
+  - color: "#0f766e"
+    contrastColor: "#ffffff"
+    events:
+      - title: Morning run
+        start: 2026-04-07T06:00:00
+      - title: Dinner
+        start: 2026-04-10T19:00:00
+  - color: "#b45309"
+    contrastColor: "#ffffff"
+    events:
+      - title: Standup
+        start: 2026-04-08T09:00:00
+      - title: Design review
+        start: 2026-04-09T14:00:00
+```
+
+{{< fullcalendar sources >}}
+
+## Recurring events
+
+An event with `daysOfWeek` is repeated every week. Sunday is 0. `startRecur` and `endRecur` limit the period, and `endRecur` is not included.
+
+```yaml
+events:
+  - title: Lecture
+    daysOfWeek: [1, 3]
+    startTime: 10:00:00
+    endTime: 12:00:00
+    startRecur: 2026-04-01
+    endRecur: 2026-06-01
+  - title: Lab
+    daysOfWeek: [4]
+    startTime: 13:00:00
+    endTime: 16:00:00
+```
+
+{{< fullcalendar recurring >}}
+
+## Working hours
+
+`slotMinTime` and `slotMaxTime` set the hours that are shown, `weekends: false` hides Saturday and Sunday, and `businessHours` shades the time outside working hours. An event with `display: background` colors the time behind other events.
+
+```yaml
+fullcalendar:
+  working-hours:
+    initialView: timeGridWeek
+    height: auto
+    weekends: false
+    slotMinTime: 08:00:00
+    slotMaxTime: 18:00:00
+    businessHours:
+      daysOfWeek: [1, 2, 3, 4, 5]
+      startTime: 09:00:00
+      endTime: 17:00:00
+    events:
+      - title: Meeting
+        start: 2026-04-14T10:00:00
+        end: 2026-04-14T11:00:00
+      - title: Room closed
+        start: 2026-04-16T09:00:00
+        end: 2026-04-16T12:00:00
+        display: background
+```
+
+{{< fullcalendar working-hours >}}
+
+## 24 hour clock
+
+`eventTimeFormat` is used for events, and `slotHeaderFormat` for the time axis. `firstDay: 1` starts the week on Monday.
+
+```yaml
+firstDay: 1
+eventTimeFormat:
+  hour: 2-digit
+  minute: 2-digit
+  hour12: false
+slotHeaderFormat:
+  hour: 2-digit
+  minute: 2-digit
+  hour12: false
+```
+
+{{< fullcalendar clock >}}
+
+## Time zone
+
+With `timeZone`, all readers see the events at the same time, wherever they are. Times without an offset are in this time zone. Times with an offset, such as `+01:00` or `Z`, are converted to it.
+
+```yaml
+timeZone: Europe/Stockholm
+events:
+  - title: Nine in Stockholm
+    start: 2026-04-14T09:00:00
+  - title: Nine in London
+    start: 2026-04-14T09:00:00+01:00
+```
+
+{{< fullcalendar time-zone >}}
+
+Without `timeZone`, times without an offset look the same to all readers, and times with an offset are converted to the time zone of the reader.
+
+## Events from a file
+
+Point `file` to a delimited text file. The first row has the names of the fields, and `title` and `start` are required. The path is relative to the document. Values with the separator in them need double quotes.
+
+The separator is a comma for `.csv` files and a tab for others. Set `file-sep` to use another one.
+
+```{.text filename="data/events.tsv"}
+{{< include data/events.tsv >}}
+```
+
+```yaml
+fullcalendar:
+  tsv:
+    initialDate: 2026-04-01
+    file: data/events.tsv
+```
+
+{{< fullcalendar tsv >}}
+
+```{.text filename="data/events.csv"}
+{{< include data/events.csv >}}
+```
+
+```yaml
+fullcalendar:
+  csv:
+    initialView: listWeek
+    initialDate: 2026-04-14
+    height: auto
+    file: data/events.csv
+```
+
+{{< fullcalendar csv >}}
+
+## Inline options
+
+Options can be set in the shortcode instead of the YAML. Nested options are written as JSON.
+
+```markdown
+{{{< fullcalendar file="data/events.tsv" initialView="timeGridDay" initialDate="2026-04-14" height="350px" scrollTime="08:00:00" headerToolbar='{"center": "title"}' >}}}
+```
+
+{{< fullcalendar file="data/events.tsv" initialView="timeGridDay" initialDate="2026-04-14" height="350px" scrollTime="08:00:00" headerToolbar='{"center": "title"}' >}}
+
+Inline options also replace those of a calendar in the YAML:
+
+```markdown
+{{{< fullcalendar minimal initialView="listMonth" height="auto" >}}}
+```
+
+{{< fullcalendar minimal initialView="listMonth" height="auto" >}}
+
+## Popup
+
+Set `popup: true` to show the title and the time of an event when it is clicked. To show more, give the names of event fields instead. These can be any fields of the events, such as columns of a file. Fields that an event doesn't have are left out.
+
+```yaml
+fullcalendar:
+  popup:
+    initialDate: 2026-04-14
+    initialView: timeGridWeek
+    height: 500px
+    scrollTime: 08:00:00
+    popup: [location, speakers]
+    events:
+      - title: Seminar
+        start: 2026-04-14T10:00:00
+        end: 2026-04-14T11:30:00
+        location: Room North
+        speakers: [Alice, Bob]
+      - title: Conference
+        start: 2026-04-15
+        end: 2026-04-18
+        location: Headquarters
+```
+
+{{< fullcalendar popup >}}
+
+In the shortcode, write one field as text and several as JSON:
+
+```markdown
+{{{< fullcalendar file="data/events.tsv" initialDate="2026-04-14" popup="location" >}}}
+{{{< fullcalendar file="data/events.tsv" initialDate="2026-04-14" popup='["location", "id"]' >}}}
+```
+
+The time has the format in `eventTimeFormat`, if it is set. Events with a `url` open their page instead, and background events have no popup.
+
+## Themes
+
+Set the look with `theme` and `palette`. The first palette is the default.
+
+| Theme | Palettes |
+|---|---|
+| `classic` (default) | `page`, `stock` |
+| `monarch` | `purple`, `blue`, `green`, `red`, `yellow` |
+| `breezy` | `indigo`, `amber`, `emerald`, `rose` |
+| `forma` | `blue`, `green`, `purple`, `red` |
+| `pulse` | `red`, `blue`, `green`, `purple` |
+
+The `page` palette uses the colors of the page. The others have their own colors. All of them use the font of the page.
+
+::: {.panel-tabset}
+
+### Monarch
+
+```markdown
+{{{< fullcalendar tsv theme="monarch" >}}}
+```
+
+{{< fullcalendar tsv theme="monarch" >}}
+
+### Breezy
+
+```markdown
+{{{< fullcalendar tsv theme="breezy" palette="emerald" >}}}
+```
+
+{{< fullcalendar tsv theme="breezy" palette="emerald" >}}
+
+### Forma
+
+```markdown
+{{{< fullcalendar tsv theme="forma" palette="purple" >}}}
+```
+
+{{< fullcalendar tsv theme="forma" palette="purple" >}}
+
+### Pulse
+
+```markdown
+{{{< fullcalendar tsv theme="pulse" >}}}
+```
+
+{{< fullcalendar tsv theme="pulse" >}}
+
+### Classic, stock colors
+
+```markdown
+{{{< fullcalendar tsv palette="stock" >}}}
+```
+
+{{< fullcalendar tsv palette="stock" >}}
+
+:::
+
+## Dark mode
+
+Calendars follow the light and dark switch of the page. Set `colorScheme` to `light` or `dark` to keep one of them.
+
+```markdown
+{{{< fullcalendar minimal colorScheme="dark" >}}}
+```
+
+{{< fullcalendar minimal colorScheme="dark" >}}
+
+## Schedule
+
+A schedule for a course or a conference. The fixed `height` with `expandRows` fits the whole day without scrolling.
+
+```yaml
+fullcalendar:
+  schedule:
+    file: data/schedule.csv
+    initialDate: 2026-11-16
+    initialView: timeGridWeek
+    timeZone: Europe/Stockholm
+    headerToolbar: false
+    weekends: false
+    allDaySlot: false
+    slotMinTime: 09:00:00
+    slotMaxTime: 21:00:00
+    height: 1000px
+    expandRows: true
+    eventTimeFormat:
+      hour: 2-digit
+      minute: 2-digit
+      hour12: false
+    slotHeaderFormat:
+      hour: 2-digit
+      minute: 2-digit
+      hour12: false
+```
+
+{{< fullcalendar schedule >}}
+
+## Style and JavaScript
+
+A calendar gets the ID `quarto-fullcalendar-<name>`. A calendar without a name gets a number instead of the name.
+
+Change the look with the CSS variables of the theme. Add your own class with `scopeClass`, so that the "+more" popover gets the same look:
+
+```css
+.my-calendar {
+  --fc-classic-today: #fde68a;
+  --fc-classic-event-radius: 0;
+}
+```
+
+Options that need a JavaScript function can't be written in YAML. Set them from a script in the document:
+
+```html
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const calendar = QuartoFullcalendar.calendars["quarto-fullcalendar-minimal"];
+  calendar.setOption("eventClick", (info) => alert(info.event.title));
+});
+</script>
+```
+
+## Options
+
+These options belong to the extension:
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| (first argument) | string | none | Name of a calendar under `fullcalendar` in the YAML |
+| `file` | string | none | Delimited text file with events. Used instead of `events` |
+| `file-sep` | string | `,` for `.csv`, otherwise tab | Separator in the file |
+| `theme` | string | `classic` | One of the [themes](#themes) |
+| `palette` | string | first of the theme | One of the palettes of the theme |
+| `popup` | boolean, string or list | `false` | Show a [popup](#popup) when an event is clicked. Field names add these fields to it |
+
+: {.responsive}
+
+All other options are passed on to FullCalendar. These are the most common ones:
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `events` | list or string | none | Events, or the address of a [JSON feed](https://fullcalendar.io/docs/events-json-feed) |
+| `eventSources` | list | none | Groups of events with shared settings |
+| `initialView` | string | `dayGridMonth` | First view |
+| `initialDate` | string | today | First date |
+| `headerToolbar` | map or `false` | buttons and title | Toolbar above the calendar |
+| `footerToolbar` | map or `false` | `false` | Toolbar below the calendar |
+| `height` | number or string | from the width | Pixels, a CSS size, or `auto` to fit the content |
+| `firstDay` | number | `0` | First day of the week. Sunday is 0 |
+| `weekends` | boolean | `true` | Show Saturday and Sunday |
+| `weekNumbers` | boolean | `false` | Show week numbers |
+| `slotMinTime`, `slotMaxTime` | string | `00:00:00`, `24:00:00` | Hours shown in views with hours |
+| `scrollTime` | string | `06:00:00` | First hour in view when the calendar scrolls |
+| `allDaySlot` | boolean | `true` | Show the all-day row in views with hours |
+| `nowIndicator` | boolean | `false` | Show a line at the current time |
+| `dayMaxEvents` | boolean or number | `false` | Limit the events per day, with a link to see more |
+| `eventColor`, `eventContrastColor` | string | from the theme | Color and text color of events |
+| `timeZone` | string | `local` | Time zone of the calendar |
+| `locale` | string | `en` | Language of dates |
+| `colorScheme` | string | from the page | `light` or `dark` |
+
+: {.responsive}
+
+See the [list of all options](https://fullcalendar.io/docs/all).
+
+### Event fields
+
+| Field | Type | Description |
+|---|---|---|
+| `title` | string | Text of the event |
+| `start` | string | `YYYY-MM-DD` for an all-day event, or `YYYY-MM-DDTHH:MM:SS` |
+| `end` | string | Not included in the event. By default, an event is one hour or one day long |
+| `allDay` | boolean | Set to show an event with a time as an all-day event |
+| `color`, `contrastColor` | string | Color and text color |
+| `url` | string | Page to open when the event is clicked |
+| `display` | string | `block`, `list-item`, `background` or `none` |
+| `daysOfWeek`, `startTime`, `endTime`, `startRecur`, `endRecur` | list, string | For recurring events. Can't be used in files |
+
+: {.responsive}
+
+See the [list of all fields](https://fullcalendar.io/docs/event-parsing).

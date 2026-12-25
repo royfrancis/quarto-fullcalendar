@@ -1,0 +1,62 @@
+---
+title: quarto-fullcalendar
+subtitle: "Add FullCalendar calendars to Quarto documents"
+format: html
+fullcalendar:
+  calendar-1:
+    initialDate: 2026-04-01
+    events:
+      - title: Conference
+        start: 2026-04-08
+        end: 2026-04-11
+      - title: Meeting
+        start: 2026-04-14T10:00:00
+        end: 2026-04-14T11:30:00
+---
+
+{{< fullcalendar calendar-1 >}}
+
+## Features
+
+- Month, week, day, list and year views
+- Events from YAML metadata, inline shortcode arguments or CSV and TSV files
+- Any FullCalendar option that can be written in YAML
+- Five themes with light and dark palettes
+- Uses the fonts and colors of the page, and follows the light and dark switch
+- All-day, multi-day, recurring and background events
+- Popup with the details of an event
+- Time zone support
+
+## Install
+
+- Requires Quarto >= 1.5.0
+- In the root of the Quarto project, run in the terminal:
+
+```bash
+quarto add royfrancis/quarto-fullcalendar
+```
+
+This installs the extension in the `_extensions` folder.
+
+## Usage
+
+Define a calendar in the document YAML, then place it anywhere with the shortcode. This is the calendar at the top of this page:
+
+````markdown
+---
+fullcalendar:
+  calendar-1:
+    initialDate: 2026-04-01
+    events:
+      - title: Conference
+        start: 2026-04-08
+        end: 2026-04-11
+      - title: Meeting
+        start: 2026-04-14T10:00:00
+        end: 2026-04-14T11:30:00
+---
+
+{{{< fullcalendar calendar-1 >}}}
+````
+
+See [Usage](usage.qmd) for all options and examples.

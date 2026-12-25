@@ -1,0 +1,56 @@
+---
+title: Presentation
+format: revealjs
+fullcalendar:
+  month:
+    initialDate: 2026-04-01
+    height: 520px
+    dayMaxEvents: 2
+    popup: location
+    file: data/events.tsv
+  schedule:
+    file: data/schedule.csv
+    initialDate: 2026-11-16
+    initialView: timeGridWeek
+    headerToolbar: false
+    weekends: false
+    allDaySlot: false
+    slotMinTime: 09:00:00
+    slotMaxTime: 18:00:00
+    height: 580px
+    expandRows: true
+    eventShortHeight: 40
+---
+
+## Usage
+
+Set a `height` that fits the slide.
+
+```yaml
+fullcalendar:
+  month:
+    initialDate: 2026-04-01
+    height: 520px
+    popup: location
+    file: data/events.tsv
+```
+
+```markdown
+{{{< fullcalendar month >}}}
+```
+
+## Month
+
+{{< fullcalendar month >}}
+
+## Schedule
+
+{{< fullcalendar schedule >}}
+
+## Dark slide {background-color="#1e293b"}
+
+{{< fullcalendar month >}}
+
+## Theme
+
+{{< fullcalendar month theme="monarch" >}}

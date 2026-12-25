@@ -1,0 +1,4 @@
+title,start,end
+No start,,2026-04-14T10:00:00
+Wrong start,14/04/2026,2026-04-14
+Wrong end,2026-04-14,tomorrow

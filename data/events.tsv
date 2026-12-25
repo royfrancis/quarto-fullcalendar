@@ -1,0 +1,4 @@
+id	title	start	end	allDay	location	color	contrastColor
+101	Demo meeting	2026-04-14T09:00:00	2026-04-14T10:00:00	false	Room North	#0f766e	#ffffff
+102	Sprint review	2026-04-15T13:00:00	2026-04-15T14:00:00	false	Studio B	#1d4ed8	#ffffff
+103	Planning days	2026-04-16	2026-04-18	true	Headquarters	#b45309	#ffffff

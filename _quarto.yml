@@ -1,0 +1,41 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: quarto-fullcalendar
+  site-url: "https://royfrancis.github.io/quarto-fullcalendar/"
+  description: "A Quarto extension to add FullCalendar calendars to HTML and RevealJS documents"
+  navbar:
+    right:
+      - href: index.qmd
+        text: Home
+        aria-label: Home
+      - href: usage.qmd
+        text: Usage
+        aria-label: Usage
+      - href: revealjs.qmd
+        text: Presentation
+        aria-label: Presentation
+      - href: playground.qmd
+        text: Playground
+        aria-label: Playground
+      - text: Test
+        aria-label: Test
+        menu:
+          - href: test-inline.qmd
+            text: "Test Inline"
+            aria-label: "Test Inline"
+          - href: test-yaml.qmd
+            text: "Test YAML"
+            aria-label: "Test YAML"
+      - href: changelog.md
+        text: Versions
+        aria-label: Versions
+      - icon: github
+        aria-label: GitHub
+        href: https://github.com/royfrancis/quarto-fullcalendar
+  page-footer:
+    border: false
+    left: "{{< current_year >}} Roy Francis • [MIT License](https://choosealicense.com/licenses/mit/)"
+    right: "Published with [Quarto](https://quarto.org/) {{< version >}}"

@@ -1,0 +1,274 @@
+---
+title: Playground
+subtitle: Try out the extension options interactively
+format:
+  html:
+    page-layout: full
+    toc: false
+---
+
+<!-- Hidden calendars. They load all themes, and read the files that can be selected. To add a file, add a block here. -->
+
+:::: {#pg-files .d-none}
+
+{{< fullcalendar theme="monarch" >}}
+
+{{< fullcalendar theme="breezy" >}}
+
+{{< fullcalendar theme="forma" >}}
+
+{{< fullcalendar theme="pulse" >}}
+
+::: {data-file="data/events.tsv"}
+{{< fullcalendar file="data/events.tsv" >}}
+:::
+
+::: {data-file="data/events.csv"}
+{{< fullcalendar file="data/events.csv" >}}
+:::
+
+::: {data-file="data/schedule.csv"}
+{{< fullcalendar file="data/schedule.csv" >}}
+:::
+
+::: {data-file="data/events-semicolon.txt" data-sep=";"}
+{{< fullcalendar file="data/events-semicolon.txt" file-sep=";" >}}
+:::
+
+::: {data-file="data/bad-empty.csv"}
+{{< fullcalendar file="data/bad-empty.csv" >}}
+:::
+
+::: {data-file="data/bad-missing-start.csv"}
+{{< fullcalendar file="data/bad-missing-start.csv" >}}
+:::
+
+::: {data-file="data/bad-missing-title.csv"}
+{{< fullcalendar file="data/bad-missing-title.csv" >}}
+:::
+
+::: {data-file="data/bad-rows.csv"}
+{{< fullcalendar file="data/bad-rows.csv" >}}
+:::
+
+::::
+
+```{=html}
+<style>
+  .pg-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .pg-controls,
+  .pg-output {
+    min-width: 0;
+  }
+
+  /* Dark date pickers and scrollbars */
+  .quarto-dark .pg-controls {
+    color-scheme: dark;
+  }
+
+  @media (min-width: 992px) {
+    .pg-grid {
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    /* Stays below the navbar and scrolls on its own */
+    .pg-controls {
+      position: sticky;
+      top: 4.75rem;
+      align-self: start;
+      max-height: calc(100vh - 5.5rem);
+      /* Room for the scrollbar and the outline of the selected input */
+      margin-left: -0.25rem;
+      padding: 0 0.5rem 0.25rem 0.25rem;
+      overflow: auto;
+    }
+  }
+</style>
+
+<div class="pg-grid">
+  <form class="pg-controls" id="pg-form">
+    <label class="form-label" for="pg-file">file</label>
+    <select class="form-select form-select-sm mb-3" id="pg-file" name="file">
+      <option value="">none (sample events)</option>
+    </select>
+    <label class="form-label" for="pg-theme">theme</label>
+    <select class="form-select form-select-sm mb-3" id="pg-theme" name="theme"></select>
+    <label class="form-label" for="pg-palette">palette</label>
+    <select class="form-select form-select-sm mb-3" id="pg-palette" name="palette"></select>
+    <label class="form-label" for="pg-scheme">colorScheme</label>
+    <select class="form-select form-select-sm mb-3" id="pg-scheme" name="colorScheme">
+      <option value="">from the page</option>
+      <option>light</option>
+      <option>dark</option>
+    </select>
+    <label class="form-label" for="pg-view">initialView</label>
+    <select class="form-select form-select-sm mb-3" id="pg-view" name="initialView">
+      <option>dayGridMonth</option>
+      <option>dayGridWeek</option>
+      <option>timeGridWeek</option>
+      <option>timeGridDay</option>
+      <option>listWeek</option>
+      <option>listMonth</option>
+      <option>multiMonthYear</option>
+    </select>
+    <label class="form-label" for="pg-date">initialDate</label>
+    <input class="form-control form-control-sm mb-3" id="pg-date" name="initialDate" type="date" value="2026-04-14">
+    <label class="form-label" for="pg-height">height</label>
+    <input class="form-control form-control-sm mb-3" id="pg-height" name="height" value="650px">
+    <label class="form-label" for="pg-first">firstDay</label>
+    <select class="form-select form-select-sm mb-3" id="pg-first" name="firstDay">
+      <option value="0">0 (Sunday)</option>
+      <option value="1">1 (Monday)</option>
+      <option value="6">6 (Saturday)</option>
+    </select>
+    <label class="form-label" for="pg-min">slotMinTime</label>
+    <input class="form-control form-control-sm mb-3" id="pg-min" name="slotMinTime" type="time" value="08:00">
+    <label class="form-label" for="pg-max">slotMaxTime</label>
+    <input class="form-control form-control-sm mb-3" id="pg-max" name="slotMaxTime" type="time" value="18:00">
+    <div class="form-check">
+      <input class="form-check-input" id="pg-weekends" name="weekends" type="checkbox" checked>
+      <label class="form-check-label" for="pg-weekends">weekends</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" id="pg-allday" name="allDaySlot" type="checkbox" checked>
+      <label class="form-check-label" for="pg-allday">allDaySlot</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" id="pg-weeks" name="weekNumbers" type="checkbox">
+      <label class="form-check-label" for="pg-weeks">weekNumbers</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" id="pg-hours" name="businessHours" type="checkbox">
+      <label class="form-check-label" for="pg-hours">businessHours</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" id="pg-max-events" name="dayMaxEvents" type="checkbox">
+      <label class="form-check-label" for="pg-max-events">dayMaxEvents</label>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" id="pg-popup" name="popup" type="checkbox">
+      <label class="form-check-label" for="pg-popup">popup</label>
+    </div>
+  </form>
+  <div class="pg-output">
+    <div class="quarto-fullcalendar mt-0" id="pg-calendar"></div>
+    <p>The code has the options that differ from the default.</p>
+    <h2 class="fs-5">YAML</h2>
+    <pre><code id="pg-yaml"></code></pre>
+    <h2 class="fs-5">Inline</h2>
+    <pre><code id="pg-inline"></code></pre>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const palettes = {
+    classic: ["page", "stock"],
+    monarch: ["purple", "blue", "green", "red", "yellow"],
+    breezy: ["indigo", "amber", "emerald", "rose"],
+    forma: ["blue", "green", "purple", "red"],
+    pulse: ["red", "blue", "green", "purple"]
+  };
+  const defaults = {
+    file: "", theme: "classic", colorScheme: "", initialView: "dayGridMonth", height: "", firstDay: 0,
+    slotMinTime: "00:00", slotMaxTime: "", weekends: true, allDaySlot: true,
+    weekNumbers: false, businessHours: false, dayMaxEvents: false, popup: false
+  };
+  const sampleEvents = [
+    { title: "Conference", start: "2026-04-08", end: "2026-04-11" },
+    { title: "Standup", start: "2026-04-14T09:00:00", end: "2026-04-14T09:30:00" },
+    { title: "Design review", start: "2026-04-14T10:00:00", end: "2026-04-14T12:00:00" },
+    { title: "Interview", start: "2026-04-14T13:00:00", end: "2026-04-14T14:00:00" },
+    { title: "Report", start: "2026-04-14T15:00:00", end: "2026-04-14T16:30:00" },
+    { title: "Release day", start: "2026-04-16", color: "#b45309", contrastColor: "#ffffff" },
+    { title: "Workshop", start: "2026-04-17T10:00:00", end: "2026-04-17T15:00:00" }
+  ];
+
+  const form = document.getElementById("pg-form");
+  const element = document.getElementById("pg-calendar");
+  let calendar;
+
+  // Events or errors that the extension has read from the files
+  const files = {};
+  for (const block of document.querySelectorAll("#pg-files [data-file]")) {
+    const result = block.querySelector(".quarto-fullcalendar");
+    files[block.dataset.file] = {
+      sep: block.dataset.sep,
+      error: block.querySelector(".quarto-fullcalendar-error"),
+      events: result && QuartoFullcalendar.calendars[result.id].getOption("events")
+    };
+  }
+
+  function fill(select, values) {
+    select.replaceChildren(...values.map((value) => new Option(value)));
+  }
+
+  function writeCode(options, events) {
+    const open = "{{" + "<", close = ">" + "}}";
+    const quote = (name, value) => /^file-sep$|color/i.test(name) && name !== "colorScheme" ? `"${value}"` : value;
+    const yaml = ["---", "fullcalendar:", "  calendar-1:"];
+    yaml.push(...options.map(([name, value]) => `    ${name}: ${quote(name, value)}`));
+    const inline = options.map(([name, value]) => `${name}="${value}"`);
+    if (events) {
+      yaml.push("    events:");
+      for (const event of events) {
+        yaml.push(...Object.entries(event).map(([name, value], i) => `${i ? "        " : "      - "}${name}: ${quote(name, value)}`));
+      }
+      inline.push(`events='${JSON.stringify(events)}'`);
+    }
+    yaml.push("---", "", `${open} fullcalendar calendar-1 ${close}`);
+    document.getElementById("pg-yaml").textContent = yaml.join("\n");
+    document.getElementById("pg-inline").textContent = `${open} fullcalendar ${inline.join(" ")} ${close}`;
+  }
+
+  function update() {
+    const config = {};
+    for (const { name, type, value, checked } of form.elements) {
+      config[name] = type === "checkbox" ? checked : value;
+    }
+    config.firstDay = Number(config.firstDay);
+
+    const changed = [];
+    for (const name of Object.keys(config)) {
+      const initial = name === "palette" ? palettes[config.theme][0] : defaults[name];
+      if (config[name] === initial || config[name] === "") {
+        if (config[name] === "") delete config[name];
+      } else {
+        const text = name.startsWith("slot") ? `${config[name]}:00` : config[name];
+        changed.push([name, text]);
+        if (name === "file" && files[text].sep) changed.push(["file-sep", files[text].sep]);
+      }
+    }
+    writeCode(changed, config.file ? null : sampleEvents);
+
+    const { file, ...options } = config;
+    const { events, error } = file ? files[file] : { events: sampleEvents };
+    calendar?.destroy();
+    calendar = null;
+    if (error) {
+      element.replaceChildren(error.cloneNode(true));
+    } else {
+      calendar = QuartoFullcalendar.render(element, { ...options, events });
+    }
+  }
+
+  form.addEventListener("submit", (event) => event.preventDefault());
+  form.elements.theme.addEventListener("change", () => fill(form.elements.palette, palettes[form.elements.theme.value]));
+  form.elements.file.addEventListener("change", ({ target }) => {
+    const events = target.value ? files[target.value].events : sampleEvents;
+    if (events) form.elements.initialDate.value = events.map(({ start }) => start.slice(0, 10)).sort()[0];
+  });
+  form.addEventListener("change", update);
+
+  form.elements.file.append(...Object.keys(files).map((file) => new Option(file)));
+  fill(form.elements.theme, Object.keys(palettes));
+  fill(form.elements.palette, palettes.classic);
+  update();
+});
+</script>
+```
