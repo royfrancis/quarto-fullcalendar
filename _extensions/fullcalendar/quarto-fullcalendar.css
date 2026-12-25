@@ -1,0 +1,125 @@
+.quarto-fullcalendar {
+  margin-block: 1rem;
+}
+
+/* The "page" palette: accent color of the page */
+.quarto-fullcalendar-classic-page.quarto-fullcalendar-classic-stock {
+  --quarto-fullcalendar-accent: var(--bs-primary, var(--r-link-color, #3788d8));
+  --quarto-fullcalendar-accent-text: #fff;
+  --fc-classic-primary: var(--quarto-fullcalendar-accent);
+  --fc-classic-primary-foreground: var(--quarto-fullcalendar-accent-text);
+  --fc-classic-button: var(--quarto-fullcalendar-accent);
+  --fc-classic-button-border: var(--quarto-fullcalendar-accent);
+  --fc-classic-button-strong: color-mix(in srgb, var(--quarto-fullcalendar-accent) 80%, var(--fc-classic-foreground));
+  --fc-classic-button-strong-border: var(--fc-classic-button-strong);
+  --fc-classic-button-outline: color-mix(in srgb, var(--quarto-fullcalendar-accent) 50%, transparent);
+  --fc-classic-button-foreground: var(--quarto-fullcalendar-accent-text);
+}
+
+/* Black or white text, whichever is easier to read on the accent color */
+@supports (color: lch(from red l c h)) {
+  .quarto-fullcalendar-classic-page.quarto-fullcalendar-classic-stock {
+    --quarto-fullcalendar-accent-text: lch(from var(--quarto-fullcalendar-accent) calc((49.44 - l) * infinity) 0 0);
+  }
+}
+
+/* The "page" palette: background, text and border colors of the page */
+@media not print {
+  .quarto-fullcalendar-page-colors.quarto-fullcalendar-classic-page.quarto-fullcalendar-classic-stock {
+    --fc-classic-background: var(--bs-body-bg, var(--r-background-color, #fff));
+    --fc-classic-foreground: var(--bs-body-color, var(--r-main-color, #030712));
+    --fc-classic-border: color-mix(in srgb, var(--fc-classic-foreground) 20%, var(--fc-classic-background));
+  }
+}
+
+/* The toolbar of this theme has no background, so its text needs one when the page has the opposite color scheme */
+.quarto-fullcalendar .quarto-fullcalendar-other-scheme[class*="quarto-fullcalendar-pulse-"] {
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: var(--fc-pulse-background);
+}
+
+/* The "+more" popover is placed outside the slides, where the font of the slides doesn't apply */
+.reveal-viewport > [class*="quarto-fullcalendar-"] {
+  font-family: var(--r-main-font);
+}
+
+/* The class is repeated to win over the classes of the themes */
+.quarto-fullcalendar-popup.quarto-fullcalendar-popup {
+  position: absolute;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(24em, calc(100vw - 16px));
+  margin: 0;
+  padding: 0;
+  outline: none;
+  line-height: 1.4;
+  text-align: start;
+}
+
+/* These themes don't set the text color of the popover */
+.quarto-fullcalendar-popup[class*="quarto-fullcalendar-breezy-"] {
+  color: var(--fc-breezy-foreground);
+}
+
+.quarto-fullcalendar-popup[class*="quarto-fullcalendar-pulse-"] {
+  color: var(--fc-pulse-foreground);
+}
+
+.quarto-fullcalendar-popup-content {
+  max-height: min(24em, calc(100vh - 16px));
+  padding: 0.75em 2.75em 0.75em 0.9em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.quarto-fullcalendar-popup-title {
+  font-weight: 600;
+}
+
+.quarto-fullcalendar-popup dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25em 0.75em;
+  margin: 0.6em 0 0;
+}
+
+.quarto-fullcalendar-popup :is(dt, dd) {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.quarto-fullcalendar-popup dt {
+  font-weight: 400;
+  overflow-wrap: normal;
+  opacity: 0.7;
+}
+
+.quarto-fullcalendar-popup dt::first-letter {
+  text-transform: uppercase;
+}
+
+.quarto-fullcalendar-popup dd {
+  white-space: pre-line;
+}
+
+.quarto-fullcalendar-error {
+  margin-block: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(220, 53, 69, 0.45);
+  border-radius: 6px;
+  background-color: rgba(220, 53, 69, 0.12);
+  overflow-wrap: anywhere;
+}
+
+.reveal .quarto-fullcalendar-error {
+  font-size: 0.7em;
+}
+
+.quarto-fullcalendar-error ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
